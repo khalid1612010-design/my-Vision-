@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141417"/>
+      <stop offset="55%" stop-color="#0d0d10"/>
+      <stop offset="100%" stop-color="#0d1113"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="50%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#36d492" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#3a9b78" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#0d0d10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#181c22"/>
+      <stop offset="50%" stop-color="#1e242c"/>
+      <stop offset="100%" stop-color="#14181e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="780" fill="url(#bg)"/>
+  <rect width="600" height="780" fill="url(#lamp)"/>
+  <!-- Acoustic vertical wood slats background -->
+  <g stroke="#e5e9f0" stroke-opacity="0.045" stroke-width="6">
+    <line x1="80" y1="140" x2="80" y2="500"/>
+    <line x1="110" y1="140" x2="110" y2="500"/>
+    <line x1="140" y1="140" x2="140" y2="500"/>
+    <line x1="170" y1="140" x2="170" y2="500"/>
+    <line x1="200" y1="140" x2="200" y2="500"/>
+    <line x1="230" y1="140" x2="230" y2="500"/>
+    <line x1="260" y1="140" x2="260" y2="500"/>
+    <line x1="290" y1="140" x2="290" y2="500"/>
+    <line x1="320" y1="140" x2="320" y2="500"/>
+    <line x1="350" y1="140" x2="350" y2="500"/>
+    <line x1="380" y1="140" x2="380" y2="500"/>
+    <line x1="410" y1="140" x2="410" y2="500"/>
+    <line x1="440" y1="140" x2="440" y2="500"/>
+    <line x1="470" y1="140" x2="470" y2="500"/>
+    <line x1="500" y1="140" x2="500" y2="500"/>
+    <line x1="520" y1="140" x2="520" y2="500"/>
+  </g>
+  <!-- Ambient warm halo behind dual monitors -->
+  <ellipse cx="300" cy="360" rx="220" ry="95" fill="#2fd08c" opacity="0.14"/>
+  <!-- Left monitor -->
+  <rect x="78" y="278" width="212" height="148" rx="8" fill="#17171b" stroke="#2fd08c" stroke-opacity="0.48" stroke-width="1.4"/>
+  <rect x="90" y="290" width="188" height="124" rx="4" fill="#101014"/>
+  <g fill="#2fd08c" opacity="0.32">
+    <rect x="108" y="314" width="64" height="5" rx="2"/>
+    <rect x="108" y="330" width="120" height="3" rx="1.5"/>
+    <rect x="108" y="344" width="96" height="3" rx="1.5"/>
+    <rect x="108" y="366" width="52" height="28" rx="3" fill="#3a9b78" opacity="0.45"/>
+    <rect x="170" y="366" width="84" height="28" rx="3" fill="#2fd08c" opacity="0.22"/>
+  </g>
+  <!-- Right monitor -->
+  <rect x="308" y="278" width="212" height="148" rx="8" fill="#17171b" stroke="#2fd08c" stroke-opacity="0.48" stroke-width="1.4"/>
+  <rect x="320" y="290" width="188" height="124" rx="4" fill="#101014"/>
+  <g stroke="#4ce0a2" stroke-opacity="0.36" fill="none" stroke-width="1.3">
+    <path d="M338 386 L372 358 L404 370 L446 324 L486 334"/>
+    <circle cx="446" cy="324" r="4" fill="#4ce0a2"/>
+  </g>
+  <!-- Stands -->
+  <rect x="178" y="426" width="12" height="54" fill="#232327"/>
+  <rect x="408" y="426" width="12" height="54" fill="#232327"/>
+  <!-- Desk surface -->
+  <rect x="48" y="476" width="504" height="22" rx="4" fill="url(#desk)" stroke="#2fd08c" stroke-opacity="0.24"/>
+  <!-- Keyboard -->
+  <rect x="214" y="518" width="172" height="22" rx="5" fill="#19191d" stroke="#e5e9f0" stroke-opacity="0.18"/>
+  <line x1="230" y1="529" x2="370" y2="529" stroke="#2fd08c" stroke-opacity="0.3" stroke-width="3" stroke-dasharray="6 4"/>
+  <!-- Minimal lamp arch -->
+  <path d="M465 476 L465 240 C465 205, 420 198, 405 225" fill="none" stroke="#2fd08c" stroke-opacity="0.48" stroke-width="1.8"/>
+  <circle cx="402" cy="232" r="5" fill="#6beab4"/>
+  <rect x="28" y="28" width="544" height="724" fill="none" stroke="#e5e9f0" stroke-opacity="0.06"/>
+</svg>

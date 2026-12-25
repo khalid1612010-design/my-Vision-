@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1211"/>
+      <stop offset="48%" stop-color="#101517"/>
+      <stop offset="100%" stop-color="#0a0d0e"/>
+    </linearGradient>
+    <radialGradient id="sunrise" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#3ed998" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#2fd08c" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#101517" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="780" fill="url(#bg)"/>
+  <rect width="600" height="780" fill="url(#sunrise)"/>
+  <!-- Rising sun -->
+  <circle cx="300" cy="340" r="68" fill="#52e3a5" opacity="0.5"/>
+  <circle cx="300" cy="340" r="118" fill="none" stroke="#4ce0a2" stroke-opacity="0.18" stroke-width="1"/>
+  <!-- Misty layered ridges -->
+  <path d="M0 448 Q120 356 260 412 T600 390 L600 780 L0 780 Z" fill="#111e1b"/>
+  <path d="M0 510 Q168 418 320 478 T600 456 L600 780 L0 780 Z" fill="#0f1716"/>
+  <path d="M0 582 Q150 492 318 548 T600 520 L600 780 L0 780 Z" fill="#0a0e0e"/>
+  <!-- Delicate golden crest highlights -->
+  <path d="M0 448 Q120 356 260 412 T600 390" fill="none" stroke="#4ce0a2" stroke-opacity="0.28" stroke-width="1.2"/>
+  <path d="M0 510 Q168 418 320 478 T600 456" fill="none" stroke="#3a9b78" stroke-opacity="0.26" stroke-width="1.1"/>
+  <!-- Winding quiet path up toward sunrise -->
+  <path d="M294 732 C260 660, 344 622, 300 556" fill="none" stroke="#4ce0a2" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <rect x="28" y="28" width="544" height="724" fill="none" stroke="#e5e9f0" stroke-opacity="0.06"/>
+</svg>

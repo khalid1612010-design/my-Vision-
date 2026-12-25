@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY VISION 2027 — Personal Dreams & Goals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#vision" class="brand" data-view-target="vision" aria-label="MY VISION 2027 Home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-text"><span data-i18n="brandText">VISION</span> <span class="brand-year" data-i18n="brandYear">2027</span></span>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main sections">
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-view="vision" data-i18n="navVision">
+          Vision Board
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="mindset" data-i18n="navMindset">
+          My Mindset
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="notes" data-i18n="navNotes">
+          My Notes
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="lang-btn" id="langToggleBtn" type="button" title="Switch to Arabic" aria-label="Toggle language">
+          عربي
+        </button>
+
+        <div class="backup-menu-wrap">
+          <button class="icon-btn" id="backupMenuBtn" title="Backup & Restore Data" aria-label="Backup and restore menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+          </button>
+          <div class="backup-dropdown" id="backupDropdown" hidden>
+            <p class="dropdown-heading" data-i18n="dropdownHeading">Local Backup</p>
+            <button class="dropdown-item" id="exportBackupBtn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span data-i18n="exportBackup">Export JSON Backup</span>
+            </button>
+            <button class="dropdown-item" id="importBackupBtn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span data-i18n="importBackup">Import JSON Backup</span>
+            </button>
+            <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+            <div class="dropdown-divider"></div>
+            <p class="dropdown-note" data-i18n="dropdownNote">All data &amp; images stay private inside this browser.</p>
+          </div>
+        </div>
+
+        <button class="btn btn-gold" id="quickAddDreamBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span data-i18n="addDreamShort">Add Dream</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VISION BOARD / DASHBOARD ==================== -->
+    <section id="view-vision" class="view is-active" aria-label="Dashboard and Vision Board">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow" data-i18n="eyebrowVision">Welcome to Your Vision</p>
+          <h1 class="hero-title"><span data-i18n="heroTitleMain">MY VISION</span> <span class="text-gold" data-i18n="heroTitleYear">2027</span></h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Build quietly, stay faithful to your principles, and turn small daily actions into a life you are proud of.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-gold" id="heroAddDreamBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span data-i18n="heroAddDream">Add a New Dream</span>
+            </button>
+            <button class="btn btn-ghost" id="heroJumpMindsetBtn" data-i18n="heroJumpMindset">Read My Mindset</button>
+          </div>
+
+          <div class="stats-strip" aria-label="Vision progress statistics">
+            <div class="stat-item">
+              <span class="stat-value" id="statTotal">0</span>
+              <span class="stat-label" data-i18n="statTotal">Total Dreams</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value text-olive" id="statInProgress">0</span>
+              <span class="stat-label" data-i18n="statInProgress">In Progress</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value text-gold" id="statAchieved">0</span>
+              <span class="stat-label" data-i18n="statAchieved">Achieved</span>
+            </div>
+          </div>
+
+          <div class="progress-block">
+            <div class="progress-header">
+              <span class="progress-label" data-i18n="progressLabel">Overall Journey Progress</span>
+              <span class="progress-pct" id="progressPct">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Dream Spotlight -->
+        <aside class="featured-panel" id="featuredDreamCard" aria-label="Featured dream"></aside>
+      </div>
+
+      <!-- Quiet pinned belief strip -->
+      <div class="mindset-strip" id="mindsetStrip" hidden>
+        <span class="mindset-strip-label" data-i18n="pinnedPrinciple">Pinned Principle</span>
+        <p class="mindset-strip-quote" id="mindsetStripQuote"></p>
+        <button class="link-btn" id="mindsetStripLink" data-i18n="viewAll">View all</button>
+      </div>
+
+      <!-- Filter Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <div class="status-segments" role="tablist" aria-label="Filter by status">
+            <button class="segment is-active" data-status="All" data-i18n="statusAll">All</button>
+            <button class="segment" data-status="Dreaming" data-i18n="statusDreaming">Dreaming</button>
+            <button class="segment" data-status="In Progress" data-i18n="statusInProgress">In Progress</button>
+            <button class="segment" data-status="Achieved" data-i18n="statusAchieved">Achieved</button>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <input type="search" id="dreamSearchInput" placeholder="Search dreams..." data-i18n-placeholder="searchPlaceholder" aria-label="Search dreams" />
+          </div>
+        </div>
+
+        <div class="category-chips" id="categoryChips" aria-label="Filter by category"></div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="grid-meta">
+        <p id="resultsCountText">Showing all dreams</p>
+        <button class="link-btn" id="clearFiltersBtn" hidden data-i18n="resetFilters">Reset filters</button>
+      </div>
+
+      <!-- Pinterest-Style Masonry Grid -->
+      <div class="masonry-grid" id="dreamsGrid"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="dreamsEmptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <h3 id="emptyStateTitle">No dreams here yet</h3>
+        <p id="emptyStateSubtitle">Start capturing what you want to achieve in this space.</p>
+        <div class="empty-actions">
+          <button class="btn btn-gold" id="emptyAddDreamBtn" data-i18n="emptyAddDreamBtn">Add a Dream</button>
+          <button class="btn btn-ghost" id="emptyResetFiltersBtn" data-i18n="emptyResetBtn">Show All Dreams</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MY MINDSET ==================== -->
+    <section id="view-mindset" class="view" aria-label="My Mindset beliefs and principles" hidden>
+      <div class="section-hero">
+        <div>
+          <p class="eyebrow" data-i18n="mindsetEyebrow">Beliefs &amp; Principles</p>
+          <h2 class="section-title"><span data-i18n="mindsetTitleMain">MY</span> <span class="text-gold" data-i18n="mindsetTitleAccent">MINDSET</span></h2>
+          <p class="section-subtitle" data-i18n="mindsetSubtitle">
+            Words to return to when things feel slow, noisy, or uncertain. Pin the ones that anchor you most.
+          </p>
+        </div>
+        <button class="btn btn-gold" id="addBeliefBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span data-i18n="addBelief">Add Belief</span>
+        </button>
+      </div>
+
+      <div class="beliefs-grid" id="beliefsGrid"></div>
+
+      <div class="empty-state" id="beliefsEmptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">“</div>
+        <h3 data-i18n="emptyBeliefsTitle">No principles saved yet</h3>
+        <p data-i18n="emptyBeliefsSub">Write a reminder or belief you want to live by.</p>
+        <button class="btn btn-gold" id="emptyAddBeliefBtn" data-i18n="emptyAddBeliefBtn">Add Your First Belief</button>
+      </div>
+    </section>
+
+    <!-- ==================== MY NOTES ==================== -->
+    <section id="view-notes" class="view" aria-label="My Notes and personal reminders" hidden>
+      <div class="section-hero">
+        <div>
+          <p class="eyebrow" data-i18n="notesEyebrow">Private Journal</p>
+          <h2 class="section-title"><span data-i18n="notesTitleMain">MY</span> <span class="text-gold" data-i18n="notesTitleAccent">NOTES</span></h2>
+          <p class="section-subtitle" data-i18n="notesSubtitle">
+            Ideas, lessons learned, personal reminders, and quiet notes to your future self.
+          </p>
+        </div>
+        <button class="btn btn-gold" id="addNoteBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span data-i18n="newNote">New Note</span>
+        </button>
+      </div>
+
+      <div class="notes-grid" id="notesGrid"></div>
+
+      <div class="empty-state" id="notesEmptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">◇</div>
+        <h3 data-i18n="emptyNotesTitle">Your notebook is quiet</h3>
+        <p data-i18n="emptyNotesSub">Capture an idea, lesson, or advice to your future self.</p>
+        <button class="btn btn-gold" id="emptyAddNoteBtn" data-i18n="emptyAddNoteBtn">Write First Note</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footerText">MY VISION 2027 · Stored privately on your device</p>
+  </footer>
+
+  <!-- ==================== MODAL: ADD / EDIT DREAM ==================== -->
+  <div class="modal-backdrop" id="dreamModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dreamModalTitle">
+      <div class="modal-header">
+        <h3 id="dreamModalTitle">Add New Dream</h3>
+        <button class="icon-btn" data-close-modal="dreamModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="dreamForm" class="modal-body">
+        <input type="hidden" id="dreamIdInput" />
+
+        <!-- Image Upload Area -->
+        <div class="field">
+          <label data-i18n="labelDreamImage">Dream Image</label>
+          <div class="image-dropzone" id="imageDropzone" tabindex="0" role="button" aria-label="Upload dream image">
+            <img id="dreamImagePreview" alt="Selected dream preview" />
+            <div class="dropzone-overlay" id="dropzoneOverlay">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="9" cy="9" r="1.5" />
+                <path d="m21 15-4.5-4.5L5 21" />
+              </svg>
+              <span id="dropzoneLabel">Click or drop an image from your device</span>
+              <small data-i18n="dropzoneHint">Saved privately in your browser (IndexedDB)</small>
+            </div>
+          </div>
+          <input type="file" id="dreamImageFile" accept="image/*" hidden />
+          <div class="image-actions-row">
+            <button type="button" class="btn btn-subtle" id="chooseImageBtn" data-i18n="chooseImage">Choose Image</button>
+            <button type="button" class="btn btn-subtle" id="removeCustomImageBtn" hidden data-i18n="useCategoryImage">Use Category Image</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dreamTitleInput" data-i18n="labelDreamTitle">Dream Title *</label>
+          <input type="text" id="dreamTitleInput" required maxlength="120" placeholder="e.g., Launch my first digital product" data-i18n-placeholder="placeholderDreamTitle" />
+        </div>
+
+        <div class="field">
+          <label for="dreamDescInput"><span data-i18n="labelDescription">Description</span> <span class="optional" data-i18n="optional">(optional)</span></label>
+          <textarea id="dreamDescInput" rows="3" maxlength="800" placeholder="Why does this matter to you? What does achieving it look like?" data-i18n-placeholder="placeholderDescription"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="dreamCategorySelect" data-i18n="labelCategory">Category</label>
+            <select id="dreamCategorySelect"></select>
+            <button type="button" class="inline-add-link" id="toggleNewCategoryBtn" data-i18n="createNewCategory">+ Create new category</button>
+            <div class="new-category-row" id="newCategoryRow" hidden>
+              <input type="text" id="newCategoryInput" placeholder="Category name" data-i18n-placeholder="placeholderNewCategory" maxlength="40" />
+              <button type="button" class="btn btn-subtle" id="saveNewCategoryBtn" data-i18n="btnAdd">Add</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dreamStatusSelect" data-i18n="labelStatus">Status</label>
+            <select id="dreamStatusSelect">
+              <option value="Dreaming" data-i18n="statusDreaming">Dreaming</option>
+              <option value="In Progress" data-i18n="statusInProgress">In Progress</option>
+              <option value="Achieved" data-i18n="statusAchieved">Achieved</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="dreamDateInput"><span data-i18n="labelTargetDate">Target Date</span> <span class="optional" data-i18n="optional">(optional)</span></label>
+            <input type="date" id="dreamDateInput" />
+          </div>
+
+          <div class="field checkbox-field">
+            <label class="checkbox-label">
+              <input type="checkbox" id="dreamFeaturedInput" />
+              <span data-i18n="labelFeatureOnDashboard">Feature on Dashboard</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="dreamModal" data-i18n="btnCancel">Cancel</button>
+          <button type="submit" class="btn btn-gold" id="dreamSubmitBtn">Save Dream</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DREAM DETAIL VIEW ==================== -->
+  <div class="modal-backdrop" id="dreamDetailModal" hidden>
+    <div class="modal modal-detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="detail-close icon-btn" data-close-modal="dreamDetailModal" aria-label="Close detail view">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div id="dreamDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT BELIEF ==================== -->
+  <div class="modal-backdrop" id="beliefModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="beliefModalTitle">
+      <div class="modal-header">
+        <h3 id="beliefModalTitle">Add Belief</h3>
+        <button class="icon-btn" data-close-modal="beliefModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="beliefForm" class="modal-body">
+        <input type="hidden" id="beliefIdInput" />
+        <div class="field">
+          <label for="beliefTextInput" data-i18n="labelBeliefText">Belief or Principle *</label>
+          <textarea id="beliefTextInput" rows="3" required maxlength="280" placeholder="e.g., Quiet consistency builds extraordinary lives." data-i18n-placeholder="placeholderBeliefText"></textarea>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="beliefPinnedInput" />
+          <span data-i18n="labelPinToTop">Pin to top</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="beliefModal" data-i18n="btnCancel">Cancel</button>
+          <button type="submit" class="btn btn-gold" data-i18n="saveBelief">Save Belief</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT NOTE ==================== -->
+  <div class="modal-backdrop" id="noteModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+      <div class="modal-header">
+        <h3 id="noteModalTitle">New Note</h3>
+        <button class="icon-btn" data-close-modal="noteModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="noteForm" class="modal-body">
+        <input type="hidden" id="noteIdInput" />
+        <div class="field">
+          <label for="noteTitleInput" data-i18n="labelNoteTitle">Title *</label>
+          <input type="text" id="noteTitleInput" required maxlength="100" placeholder="Note title" data-i18n-placeholder="placeholderNoteTitle" />
+        </div>
+        <div class="field">
+          <label for="noteTagSelect" data-i18n="labelNoteType">Type</label>
+          <select id="noteTagSelect">
+            <option value="Idea" data-i18n="tagIdea">Idea</option>
+            <option value="Reminder" data-i18n="tagReminder">Reminder</option>
+            <option value="Lesson" data-i18n="tagLesson">Lesson Learned</option>
+            <option value="Future Self" data-i18n="tagFutureSelf">Future Self</option>
+            <option value="Keep in Mind" data-i18n="tagKeepInMind">Keep in Mind</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="noteContentInput" data-i18n="labelNoteContent">Note *</label>
+          <textarea id="noteContentInput" rows="5" required maxlength="2500" placeholder="Write freely..." data-i18n-placeholder="placeholderNoteContent"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="noteModal" data-i18n="btnCancel">Cancel</button>
+          <button type="submit" class="btn btn-gold" data-i18n="saveNote">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM DELETE ==================== -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal modal-xs" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Delete item?</h3>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text" id="confirmMessage">This action cannot be undone.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="confirmCancelBtn" data-i18n="btnCancel">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmAcceptBtn" data-i18n="btnDelete">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
