@@ -42,6 +42,7 @@
     dataUrl: null
   };
   let confirmCallback = null;
+  let deferredInstallPrompt = null;
 
   // ==================== I18N HELPERS ====================
   function loadLang() {
@@ -156,6 +157,12 @@
     const backupBtn = document.getElementById("backupMenuBtn");
     if (backupBtn) backupBtn.title = t("backupBtnTitle");
 
+    const installBtn = document.getElementById("installAppBtn");
+    if (installBtn) {
+      installBtn.title = t("installAppTitle");
+      installBtn.setAttribute("aria-label", t("installApp"));
+    }
+
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       el.textContent = t(el.dataset.i18n);
     });
@@ -163,6 +170,7 @@
       el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
     });
 
+    renderInstallSteps();
     renderDashboard();
     renderBeliefs();
     renderNotes();
@@ -1339,8 +1347,96 @@
     }
   }
 
+  // ==================== PWA INSTALL SUPPORT ====================
+  function isStandaloneMode() {
+    return (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function isIosDevice() {
+    return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  }
+
+  function updateInstallButtonVisibility() {
+    const btn = document.getElementById("installAppBtn");
+    if (!btn) return;
+    btn.hidden = isStandaloneMode();
+  }
+
+  function renderInstallSteps() {
+    const box = document.getElementById("installStepsBox");
+    const nowBtn = document.getElementById("installPromptNowBtn");
+    const noteEl = document.getElementById("installProtocolNote");
+    if (!box) return;
+
+    const ios = isIosDevice();
+    const heading = ios ? t("installIosHeading") : t("installOtherHeading");
+    const steps = ios
+      ? [t("installIosStep1"), t("installIosStep2"), t("installIosStep3")]
+      : [t("installOtherStep1"), t("installOtherStep2"), t("installOtherStep3")];
+
+    box.innerHTML = `
+      <p class="install-steps-heading">${escapeHtml(heading)}</p>
+      <ol class="install-steps-list">
+        ${steps
+          .map(
+            (s, i) => `<li><span class="install-step-num">${i + 1}</span><span>${escapeHtml(s)}</span></li>`
+          )
+          .join("")}
+      </ol>
+    `;
+
+    if (nowBtn) nowBtn.hidden = !deferredInstallPrompt;
+    if (noteEl) noteEl.hidden = window.location.protocol !== "file:";
+  }
+
+  async function triggerInstall() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === "accepted") {
+        deferredInstallPrompt = null;
+        closeModal("installModal");
+        updateInstallButtonVisibility();
+        showToast(t("toastAppInstalled"));
+        return;
+      }
+      deferredInstallPrompt = null;
+      renderInstallSteps();
+      return;
+    }
+    renderInstallSteps();
+    openModal("installModal");
+  }
+
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    if (window.location.protocol !== "https:" && window.location.protocol !== "http:") return;
+    navigator.serviceWorker.register("sw.js").catch(() => {
+      // Ignore registration issues silently in restricted contexts
+    });
+  }
+
   // ==================== EVENT WIRING ====================
   function bindEvents() {
+    // Install App button & events
+    document.getElementById("installAppBtn")?.addEventListener("click", triggerInstall);
+    document.getElementById("installPromptNowBtn")?.addEventListener("click", triggerInstall);
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallButtonVisibility();
+      renderInstallSteps();
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      updateInstallButtonVisibility();
+      closeModal("installModal");
+      showToast(t("toastAppInstalled"));
+    });
+
     // Language toggle
     document.getElementById("langToggleBtn").addEventListener("click", toggleLanguage);
 
@@ -1537,7 +1633,9 @@
   async function init() {
     await loadAllCustomImages();
     bindEvents();
+    updateInstallButtonVisibility();
     applyLanguage();
+    registerServiceWorker();
   }
 
   if (document.readyState === "loading") {
